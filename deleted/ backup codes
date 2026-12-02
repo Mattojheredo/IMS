@@ -1,0 +1,189 @@
+
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><?= htmlspecialchars($pageTitle) ?> | IMS</title>
+  <link rel="stylesheet" href="CSS/index.css">
+  <?php foreach ($pageCss as $css): ?>
+  <link rel="stylesheet" href="<?= htmlspecialchars($css) ?>">
+  <?php endforeach; ?>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+  <body>
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  list-style: none;
+  text-decoration: none;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+
+#toggle {
+  background: none;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  padding: 10px 12px;
+  transition: background-color 0.2s;
+}
+
+#toggle:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.wrapper .sidebar .brand-name {
+  padding: 0 12px;
+  margin: 8px 0 20px;
+}
+
+.wrapper .sidebar .brand-name a {
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* ---------- Menu items ---------- */
+.wrapper .sidebar ul li {
+  margin-bottom: 4px;
+}
+
+.wrapper .sidebar ul li a,
+.sidebar summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--sidebar-text);
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.sidebar summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.sidebar summary::-webkit-details-marker {
+  display: none;
+}
+
+.sidebar .material-symbols-outlined {
+  flex-shrink: 0;
+}
+
+.wrapper .sidebar ul li a:hover,
+.sidebar summary:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+/* active page */
+.wrapper .sidebar ul li a.active,
+.sidebar summary.active {
+  background-color: var(--accent);
+  color: #fff;
+}
+
+.wrapper .sidebar a:focus-visible,
+.sidebar summary:focus-visible,
+#toggle:focus-visible {
+  outline: 2px solid #9AD8B8;
+  outline-offset: 2px;
+}
+
+
+.wrapper-index {
+  display: flex;
+  justify-content: center;
+}
+
+.wrapper-index .welcome-page {
+  width: 75%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  text-align: center;
+}
+
+.wrapper-index .welcome-page h1 {
+  color: var(--text);
+  font-size: 2em;
+  font-weight: 600;
+}
+
+.wrapper-index .welcome-page .start-btn {
+  background-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  padding: 12px 30px;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.wrapper-index .welcome-page .start-btn:hover {
+  background-color: var(--accent-hover);
+}
+
+/* ---------- Collapsed state ---------- */
+.wrapper.collapsed .sidebar {
+  width: 72px;
+}
+
+.wrapper.collapsed .main-content {
+  margin-left: 72px;
+}
+
+.wrapper.collapsed .sidebar .text,
+.wrapper.collapsed .sidebar .arrow,
+.wrapper.collapsed .sidebar .submenu {
+  display: none;
+}
+
+/* ---------- Respect "reduce motion" settings ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+const img = field('d-img'), empty = field('d-empty');
+
+// Reset the previous product's image first
+    img.hidden = true;
+    img.removeAttribute('src');
+    img.alt = '';
+
+    if (d.image) {
+      img.onload = () => {
+      img.hidden = false;
+      empty.hidden = true;
+    };
+
+    img.onerror = () => {
+      img.hidden = true;
+      empty.hidden = false;
+      field('d-file').textContent = d.file;
+    };
+
+    img.alt = d.name;
+    img.src = d.image;
+  } else {
+      empty.hidden = false;
+      field('d-file').textContent = d.file;
+  }

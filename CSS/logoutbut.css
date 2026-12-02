@@ -1,0 +1,4 @@
+
+    .wrapper .sidebar .logout-btn{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;border-radius:8px;background:none;color:var(--sidebar-text,#C9D1DC);font:inherit;font-size:.95rem;text-align:left;cursor:pointer;transition:background-color .2s,color .2s}
+    .wrapper .sidebar .logout-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+    .wrapper .sidebar .logout-btn:focus-visible{outline:2px solid #9AD8B8;outline-offset:2px}
